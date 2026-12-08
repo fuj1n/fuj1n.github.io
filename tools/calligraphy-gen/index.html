@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="keywords" content="fuj1n, calligraphy, Chinese, PDF, generator, practice">
+    <meta name="description" content="A tool to render a given block of text into a customizable calligraphy sheet.">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>fuj1n's Site - Calligraphy Generator</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400&family=Noto+Sans+SC:wght@400&family=ZCOOL+XiaoWei&family=Ma+Shan+Zheng&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<h1>Calligraphy Generator</h1>
+<sup><a href="../../index.html">Back home</a></sup><br>
+<p>Please excuse the lack of styling, I am lazy, maybe one day</p>
+<form id="calligraphy-form">
+    <label for="input-text">Input Text:</label><br>
+    <textarea id="input-text" name="inputText" rows="4" class="full-width"></textarea><br><br>
+
+    <div class="setting-box">
+        <h2>Page Settings</h2>
+        <label for="templates">Template: </label>
+        <select id="templates" onchange="selectTemplate()"></select>
+
+        <label>Page Size:</label>
+        <div class="multi">
+            <label for="page-width">Width: </label>
+            <span><input id="page-width" type="number" min="1" step="any">mm</span>
+            <label for="page-height">Height: </label>
+            <span><input id="page-height" type="number" min="1" step="any">mm</span>
+            <input type="button" onclick="swapSize()" value="Swap">
+        </div>
+
+        <label for="page-dpi">DPI: </label>
+        <input id="page-dpi" type="number" value="350" min="1">
+
+        <label>Margins:</label>
+        <div class="multi">
+            <label for="page-margin-x">X: </label>
+            <span><input id="page-margin-x" type="number" value="25.4" min="0" step="any">mm</span>
+            <label for="page-margin-y">Y: </label>
+            <span><input id="page-margin-y" type="number" value="25.4" min="0" step="any">mm</span>
+        </div>
+    </div>
+
+    <div class="setting-box">
+        <h2>Grid Settings</h2>
+
+        <label for="grid-type">Grid Type:</label>
+        <select id="grid-type">
+            <option value="x+">Mi Zi Ge (Cross and Plus)</option>
+            <option value="+">Tian Zi Ge (Plus)</option>
+            <option value="x+r">Mi Zi Hui Gong Ge (Cross, Plus and Rectangle)</option>
+            <option value="r">Hui Gong Ge (Rectangle)</option>
+            <option value="g">Nine-square grid</option>
+            <option value="">Blank (No Inner Lines)</option>
+            <option value="#none">None (No Grid)</option>
+        </select>
+
+        <label for="grid-cell-size">Cell Size: </label>
+        <span><input id="grid-cell-size" type="number" value="20" min="1" step="any">mm</span>
+
+        <label for="grid-line-width">Line Width: </label>
+        <span><input id="grid-line-width" type="number" value="0.5" min="0" step="any">mm</span>
+
+        <label for="grid-inner-line-width">Inner Line Width: </label>
+        <span><input id="grid-inner-line-width" type="number" value="0.25" min="0" step="any">mm</span>
+
+        <label for="grid-line-color">Line Color: </label>
+        <input id="grid-line-color" type="color" value="#000000">
+
+        <label for="grid-inner-line-color">Inner Line Color: </label>
+        <input id="grid-inner-line-color" type="color" value="#1c1c1c">
+
+        <label>Grid Color Templates:</label>
+        <div id="grid-color-template-buttons" class="color-template-buttons" role="group"
+             aria-label="Grid color templates"></div>
+    </div>
+
+    <div class="setting-box">
+        <h2>Text Settings</h2>
+
+        <label for="text-color">Text Color:</label>
+        <input id="text-color" type="color" value="#8a8a8a">
+
+        <label for="text-font-preset">Font:</label>
+        <select id="text-font-preset">
+            <option value="noto-serif-sc">Noto Serif SC</option>
+            <option value="noto-sans-sc">Noto Sans SC</option>
+            <option value="zcool-xiaowei">ZCOOL XiaoWei</option>
+            <option value="ma-shan-zheng">Ma Shan Zheng</option>
+        </select>
+
+        <label>Text Color Templates:</label>
+        <div id="text-color-template-buttons" class="color-template-buttons" role="group"
+             aria-label="Text color templates"></div>
+    </div>
+
+    <div class="actions">
+        <button id="export-pdf-btn" type="button" onclick="exportPdf()" disabled>Export PDF</button>
+    </div>
+    <p id="generate-status"></p>
+    <div id="preview" class="preview"></div>
+</form>
+
+<script src="https://cdn.jsdelivr.net/npm/jspdf@4.2.1/dist/jspdf.umd.min.js"></script>
+<script type="text/javascript" src="script.js"></script>
+</body>
+</html>
